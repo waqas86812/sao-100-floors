@@ -4,7 +4,7 @@
 // ai_assisted: true, human_reviewed: false
 export const ITEMS = {
   item_f074_recovery_potion: { zh: '回復藥水', en: 'Recovery potion', cat: 'consumable' }, item_f074_survey_paper: { zh: '測繪紙', en: 'Survey paper', cat: 'material' }, item_f074_retreat_cloth: { zh: '退路旗布', en: 'Retreat flag cloth', cat: 'material' },
-  item_f074_shield_voucher: { zh: '盾牌維修券', en: 'Shield repair voucher', cat: 'consumable' }, item_f074_plate_oil: { zh: '重甲保養油', en: 'Plate oil', cat: 'consumable' }, item_f074_survey_lamp: { zh: '測繪提燈', en: 'Survey lamp', cat: 'material' }, item_f074_ledger_copy: { zh: '賽拉的名冊抄本', en: "Copy of Sera's ledger", cat: 'material' },
+  item_f074_shield_voucher: { zh: '盾牌維修券', en: 'Shield repair voucher', cat: 'consumable' }, item_f074_plate_oil: { zh: '重甲保養油', en: 'Plate oil', cat: 'consumable' }, item_f074_survey_lamp: { zh: '測繪提燈', en: 'Survey lamp', cat: 'material' }, item_f074_moss_herb: { zh: '苔間藥草', en: 'Moss herb', cat: 'material' }, item_f074_blue_petal: { zh: '藍花瓣', en: 'Blue petals', cat: 'material' }, item_f074_ledger_copy: { zh: '賽拉的名冊抄本', en: "Copy of Sera's ledger", cat: 'material' },
 };
 const P = 'item_f074_recovery_potion', PAPER = 'item_f074_survey_paper';
 export const QUESTS = [

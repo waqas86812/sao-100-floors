@@ -46,25 +46,32 @@ export const rivers = [
 ];
 export const bridges = [
   { id: 'moss-bridge', kind: 'stone', road: 'woodland-to-meadow', at: [22, -582], len: 17, w: 4.2 },
-  { id: 'clay-bridge', kind: 'timber', road: 'supply-to-hills', at: [-642, 466], len: 17, w: 5.4 },
+  { id: 'clay-bridge', kind: 'timber', road: 'supply-to-hills', at: [-642, 466], len: 29, w: 5.4 } /* long, because the road meets the brook at a shallow angle */,
 ];
 
 // ---- town, local (u, v): gate at 0,0, town towards -v ----
 export const wall = [[-24, 0], [24, 0], [62, -16], [92, -60], [97, -104], [78, -140], [34, -164], [-18, -172], [-62, -152], [-90, -108], [-88, -58], [-58, -15]];
+// Towers one can walk into, local (u, v): kept free of grass.
+export const towers = [[-7.3, 0, 3.1], [7.3, 0, 3.1], [92, -60, 3.5], [-18, -172, 3.85], [-58, -15, 4.2], [-14.9, -122.2, 3.2]];
 export const streets = [
   { w: 7, pts: [[0, 3], [0, -22]] },
-  { w: 6.4, pts: [[-7, -33], [-9.5, -50], [-7, -70]] },
+  { w: 6.4, pts: [[-7, -33], [-9.7, -44], [-8, -53], [-8, -69], [-10, -72]] },
   { w: 6.2, pts: [[14, -104], [34, -118], [53, -128], [66, -146.6]] },
-  { w: 4.4, pts: [[-25, -92], [-46, -88], [-64, -76], [-62, -50], [-40, -34], [-14, -29]] },
-  { w: 4.4, pts: [[17, -90], [42, -86], [64, -72], [58, -44], [36, -31], [14, -28]] },
+  { w: 4.4, pts: [[-25, -92], [-42, -89], [-58, -82], [-65, -70], [-63, -54], [-55, -42], [-40, -34], [-14, -29]] },
+  { w: 4.4, pts: [[17, -90], [42, -86], [57, -81], [63, -69], [59, -55], [54, -43], [36, -31], [14, -28]] },
   { w: 3.2, pts: [[-24, -102], [-46, -112], [-52, -128], [-34, -142], [-8, -148], [14, -148], [32, -138], [34, -118]] },
   { w: 2.6, pts: [[42, -86], [41, -102], [34, -118]] },
-  { w: 2.6, pts: [[-64, -76], [-70, -96], [-52, -128]] },
+  { w: 2.6, pts: [[-64, -73], [-70, -96], [-52, -128]] },
+  { w: 2.8, pts: [[-63,-54],[-50,-55],[-36,-55],[-22,-55],[-16,-51],[-9.5,-47]] },
+  { w: 2.4, pts: [[-38,-34],[-43,-40],[-46,-46],[-46,-55]] },
+  { w: 2.8, pts: [[46,-58],[51,-58.5],[56,-57],[60,-57]] },
+  { w: 2.5, pts: [[-24,-55],[-22,-64],[-20,-70],[-15,-76]] },
+  { w: 2.4, pts: [[14,-32],[18,-40],[19,-51],[17,-64],[12,-76]] },
 ];
 export const northGateAt = { u: 66, v: -146.6, ry: Math.atan2(.479, -.878) };
 export const plazas = [{ u: -4, v: -92, r: 23 }, { u: 0, v: -28.5, hw: 15, hd: 7.6 }];
 export const garden = { u: 35, v: -58, hw: 11, hd: 8.5 };
-export const townY = (u, v) => { const k = Math.min(1, Math.max(0, (-v - 55) / 95)); return 3.2 * k * k * (3 - 2 * k); };
+export {grade as townY} from './grades.mjs';
 
 const FRY = Math.atan2(FACADE.fx, FACADE.fz), inF = z => ({ x: FACADE.x + Math.sin(FRY) * z, z: FACADE.z + Math.cos(FRY) * z, ry: FRY });
 export const TOWER = { x: 600, z: -840, refuge: 135, boss: 250 }; // map.yaml elevations
@@ -83,7 +90,12 @@ export const holes = [
   { kind: 'circle', x: -336, z: -492, r: 2.75 },
   { kind: 'box', ...inF(-8), hw: 3.5, hd: 9.4, top: 61.5 },
 ];
+// Optional testing starts. These do not unlock stones or advance a quest.
 export const spawns = {
+  'flower-steps': { zh:'花階大道', en:'Flower Steps', x:-658, z:828, yaw:0 },
+  'water-court': { zh:'西街水庭', en:'West Water Court', x:-673, z:823, yaw:1.5708 },
+  'east-garden': { zh:'東街花園', en:'East Garden', x:-601, z:820, yaw:1.5708 },
+  'north-ridge': { zh:'北嶺巷', en:'North Ridge Lane', x:-658, z:730, yaw:3.1416 },
   'south-gate': { zh: '卡姆戴特南城門', en: 'Kamdet South Gate', x: -650, z: 893, yaw: 0, default: true },
 };
 // Teleport points (S29 travel stones). arrive is where the player stands; yaw 0 looks north (-Z).

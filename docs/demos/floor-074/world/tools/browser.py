@@ -10,4 +10,7 @@ def serve(root=DOCS):
 def launch(p, gpu=False):
     a = ['--ignore-gpu-blocklist', '--disable-background-networking', '--disable-component-update', '--disable-sync'] + ([] if gpu else ['--use-angle=swiftshader', '--enable-unsafe-swiftshader'])
     kw = {'channel': os.environ.get('BROWSER_CHANNEL', 'chrome')}
+    if os.environ.get('CHROME_PATH'):
+        kw = {'executable_path': os.environ['CHROME_PATH']}
+        a += ['--mute-audio','--use-gl=angle','--enable-webgl']
     return p.chromium.launch(args=a, **kw)

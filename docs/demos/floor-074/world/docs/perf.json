@@ -9,484 +9,832 @@
   "low": {
    "views": {
     "gate": {
-     "calls": 34,
-     "triangles": 677405,
+     "calls": 40,
+     "triangles": 650706,
      "shadow_frame": {
-      "calls": 34,
-      "triangles": 677405
+      "calls": 40,
+      "triangles": 650706
      }
     },
     "avenue": {
-     "calls": 34,
-     "triangles": 647770,
+     "calls": 43,
+     "triangles": 640756,
      "shadow_frame": {
-      "calls": 34,
-      "triangles": 647770
+      "calls": 43,
+      "triangles": 640756
      }
     },
     "plaza": {
-     "calls": 28,
-     "triangles": 402972,
+     "calls": 35,
+     "triangles": 400093,
      "shadow_frame": {
-      "calls": 28,
-      "triangles": 402972
+      "calls": 35,
+      "triangles": 400093
      }
     },
     "wall-walk": {
-     "calls": 28,
-     "triangles": 592962,
+     "calls": 37,
+     "triangles": 574983,
      "shadow_frame": {
-      "calls": 28,
-      "triangles": 592962
+      "calls": 37,
+      "triangles": 574983
+     }
+    },
+    "bell-tower": {
+     "calls": 60,
+     "triangles": 420928,
+     "shadow_frame": {
+      "calls": 60,
+      "triangles": 420928
+     }
+    },
+    "clay-bridge": {
+     "calls": 26,
+     "triangles": 192092,
+     "shadow_frame": {
+      "calls": 26,
+      "triangles": 192092
      }
     },
     "hillway": {
      "calls": 26,
-     "triangles": 210678,
+     "triangles": 207234,
      "shadow_frame": {
       "calls": 26,
-      "triangles": 210678
+      "triangles": 207234
      }
     },
     "forest": {
      "calls": 38,
-     "triangles": 528135,
+     "triangles": 528024,
      "shadow_frame": {
       "calls": 38,
-      "triangles": 528135
+      "triangles": 528024
      }
     },
     "meadow": {
-     "calls": 24,
-     "triangles": 199157,
+     "calls": 25,
+     "triangles": 194711,
      "shadow_frame": {
-      "calls": 24,
-      "triangles": 199157
+      "calls": 25,
+      "triangles": 194711
      }
     },
     "labyrinth": {
-     "calls": 23,
-     "triangles": 206992,
+     "calls": 24,
+     "triangles": 208204,
      "shadow_frame": {
-      "calls": 23,
-      "triangles": 206992
+      "calls": 24,
+      "triangles": 208204
      }
     },
     "sunken-hall": {
-     "calls": 47,
-     "triangles": 494229,
+     "calls": 48,
+     "triangles": 494728,
      "shadow_frame": {
-      "calls": 47,
-      "triangles": 494229
+      "calls": 48,
+      "triangles": 494728
      }
     },
     "overlook": {
-     "calls": 32,
-     "triangles": 262702,
+     "calls": 33,
+     "triangles": 259780,
      "shadow_frame": {
-      "calls": 32,
-      "triangles": 262702
+      "calls": 33,
+      "triangles": 259780
      }
     }
    },
    "play": {
     "gate": {
-     "calls": 40,
-     "triangles": 732011,
+     "calls": 47,
+     "triangles": 723113,
      "shadow_frame": {
-      "calls": 42,
-      "triangles": 869525
+      "calls": 53,
+      "triangles": 882344
      }
     },
     "avenue": {
-     "calls": 43,
-     "triangles": 697280,
+     "calls": 57,
+     "triangles": 712835,
      "shadow_frame": {
-      "calls": 46,
-      "triangles": 890923
+      "calls": 63,
+      "triangles": 922360
      }
     },
     "plaza": {
-     "calls": 36,
-     "triangles": 433557,
+     "calls": 48,
+     "triangles": 460264,
      "shadow_frame": {
-      "calls": 39,
-      "triangles": 736605
+      "calls": 54,
+      "triangles": 776360
      }
     },
     "camp": {
-     "calls": 29,
-     "triangles": 211657,
+     "calls": 32,
+     "triangles": 210387,
      "shadow_frame": {
-      "calls": 31,
-      "triangles": 218823
+      "calls": 35,
+      "triangles": 218461
      }
     },
     "hillway": {
-     "calls": 31,
-     "triangles": 539755,
+     "calls": 32,
+     "triangles": 546412,
      "shadow_frame": {
       "calls": 36,
-      "triangles": 561743
+      "triangles": 568158
      }
     },
     "forest": {
-     "calls": 34,
-     "triangles": 301342,
+     "calls": 36,
+     "triangles": 298487,
      "shadow_frame": {
-      "calls": 40,
-      "triangles": 351083
+      "calls": 42,
+      "triangles": 348466
      }
     },
     "meadow": {
-     "calls": 27,
-     "triangles": 206691,
+     "calls": 31,
+     "triangles": 206425,
      "shadow_frame": {
-      "calls": 30,
-      "triangles": 214232
+      "calls": 35,
+      "triangles": 214510
      }
     },
     "fight, three monsters": {
-     "calls": 29,
-     "triangles": 553488,
+     "calls": 31,
+     "triangles": 553001,
      "shadow_frame": {
-      "calls": 29,
-      "triangles": 553488
+      "calls": 31,
+      "triangles": 553001
+     }
+    },
+    "top of south-gate-tower-w": {
+     "calls": 62,
+     "triangles": 692386,
+     "shadow_frame": {
+      "calls": 66,
+      "triangles": 894985
+     }
+    },
+    "top of south-gate-tower-e": {
+     "calls": 60,
+     "triangles": 693086,
+     "shadow_frame": {
+      "calls": 65,
+      "triangles": 892922
+     }
+    },
+    "top of inn-upper": {
+     "calls": 52,
+     "triangles": 600137,
+     "shadow_frame": {
+      "calls": 58,
+      "triangles": 913567
+     }
+    },
+    "top of bell-tower": {
+     "calls": 42,
+     "triangles": 461415,
+     "shadow_frame": {
+      "calls": 46,
+      "triangles": 592796
+     }
+    },
+    "top of wall-tower-3": {
+     "calls": 42,
+     "triangles": 568690,
+     "shadow_frame": {
+      "calls": 47,
+      "triangles": 742438
+     }
+    },
+    "top of wall-tower-7": {
+     "calls": 41,
+     "triangles": 557993,
+     "shadow_frame": {
+      "calls": 47,
+      "triangles": 749906
+     }
+    },
+    "top of wall-tower-11": {
+     "calls": 46,
+     "triangles": 683127,
+     "shadow_frame": {
+      "calls": 51,
+      "triangles": 847854
+     }
+    },
+    "top of lookout": {
+     "calls": 35,
+     "triangles": 579894,
+     "shadow_frame": {
+      "calls": 39,
+      "triangles": 584822
+     }
+    },
+    "horse, coach and an ambush": {
+     "calls": 41,
+     "triangles": 570329,
+     "shadow_frame": {
+      "calls": 46,
+      "triangles": 582836
+     },
+     "seen": [
+      "waiting",
+      "halt"
+     ]
+    },
+    "outlined gate": {
+     "calls": 50,
+     "triangles": 730431,
+     "shadow_frame": {
+      "calls": 56,
+      "triangles": 889662
+     }
+    },
+    "outlined avenue": {
+     "calls": 61,
+     "triangles": 728775,
+     "shadow_frame": {
+      "calls": 67,
+      "triangles": 938300
+     }
+    },
+    "outlined plaza": {
+     "calls": 51,
+     "triangles": 472027,
+     "shadow_frame": {
+      "calls": 57,
+      "triangles": 788247
      }
     }
    },
-   "gpu_textures_mb": 124.8,
+   "gpu_textures_mb": 125.9,
    "screen_targets_mb": 7,
-   "load_ms": 3332,
-   "requests": 169,
-   "download_mb": 28.5,
+   "load_ms": 7511,
+   "requests": 194,
+   "download_mb": 31.3,
    "kit": {
-    "objects": 5419,
-    "unique": 185,
-    "vertices": 740433,
-    "triangles": 426153
+    "objects": 4345,
+    "unique": 210,
+    "vertices": 769753,
+    "triangles": 439764
    }
   },
   "medium": {
    "views": {
     "gate": {
-     "calls": 34,
-     "triangles": 846458,
+     "calls": 43,
+     "triangles": 786665,
      "shadow_frame": {
-      "calls": 34,
-      "triangles": 846458
+      "calls": 43,
+      "triangles": 786665
      }
     },
     "avenue": {
-     "calls": 34,
-     "triangles": 800698,
+     "calls": 43,
+     "triangles": 764739,
      "shadow_frame": {
-      "calls": 34,
-      "triangles": 800698
+      "calls": 43,
+      "triangles": 764739
      }
     },
     "plaza": {
-     "calls": 28,
-     "triangles": 560103,
+     "calls": 37,
+     "triangles": 524755,
      "shadow_frame": {
-      "calls": 28,
-      "triangles": 560103
+      "calls": 37,
+      "triangles": 524755
      }
     },
     "wall-walk": {
-     "calls": 29,
-     "triangles": 742906,
+     "calls": 38,
+     "triangles": 695535,
      "shadow_frame": {
-      "calls": 29,
-      "triangles": 742906
+      "calls": 38,
+      "triangles": 695535
+     }
+    },
+    "bell-tower": {
+     "calls": 62,
+     "triangles": 537223,
+     "shadow_frame": {
+      "calls": 62,
+      "triangles": 537223
+     }
+    },
+    "clay-bridge": {
+     "calls": 28,
+     "triangles": 355554,
+     "shadow_frame": {
+      "calls": 28,
+      "triangles": 355554
      }
     },
     "hillway": {
      "calls": 27,
-     "triangles": 371408,
+     "triangles": 368022,
      "shadow_frame": {
       "calls": 27,
-      "triangles": 371408
+      "triangles": 368022
      }
     },
     "forest": {
-     "calls": 38,
-     "triangles": 739899,
+     "calls": 39,
+     "triangles": 744918,
      "shadow_frame": {
-      "calls": 38,
-      "triangles": 739899
+      "calls": 39,
+      "triangles": 744918
      }
     },
     "meadow": {
-     "calls": 24,
-     "triangles": 359273,
+     "calls": 25,
+     "triangles": 354827,
      "shadow_frame": {
-      "calls": 24,
-      "triangles": 359273
+      "calls": 25,
+      "triangles": 354827
      }
     },
     "labyrinth": {
-     "calls": 23,
-     "triangles": 356044,
+     "calls": 24,
+     "triangles": 357568,
      "shadow_frame": {
-      "calls": 23,
-      "triangles": 356044
+      "calls": 24,
+      "triangles": 357568
      }
     },
     "sunken-hall": {
-     "calls": 47,
-     "triangles": 531513,
+     "calls": 48,
+     "triangles": 532012,
      "shadow_frame": {
-      "calls": 47,
-      "triangles": 531513
+      "calls": 48,
+      "triangles": 532012
      }
     },
     "overlook": {
-     "calls": 34,
-     "triangles": 463640,
+     "calls": 33,
+     "triangles": 465228,
      "shadow_frame": {
-      "calls": 34,
-      "triangles": 463640
+      "calls": 33,
+      "triangles": 465228
      }
     }
    },
    "play": {
     "gate": {
-     "calls": 44,
-     "triangles": 949736,
+     "calls": 51,
+     "triangles": 944379,
      "shadow_frame": {
-      "calls": 47,
-      "triangles": 1130984
+      "calls": 57,
+      "triangles": 1146860
      }
     },
     "avenue": {
-     "calls": 45,
-     "triangles": 928639,
+     "calls": 59,
+     "triangles": 914214,
      "shadow_frame": {
-      "calls": 48,
-      "triangles": 1210400
+      "calls": 65,
+      "triangles": 1201080
      }
     },
     "plaza": {
-     "calls": 36,
-     "triangles": 633149,
+     "calls": 49,
+     "triangles": 624724,
      "shadow_frame": {
-      "calls": 39,
-      "triangles": 981993
+      "calls": 55,
+      "triangles": 996961
      }
     },
     "camp": {
-     "calls": 30,
-     "triangles": 410155,
+     "calls": 33,
+     "triangles": 409169,
      "shadow_frame": {
-      "calls": 33,
-      "triangles": 418363
+      "calls": 38,
+      "triangles": 418761
      }
     },
     "hillway": {
      "calls": 31,
-     "triangles": 702652,
+     "triangles": 709811,
      "shadow_frame": {
       "calls": 36,
-      "triangles": 728324
+      "triangles": 736801
      }
     },
     "forest": {
-     "calls": 34,
-     "triangles": 535533,
+     "calls": 36,
+     "triangles": 533848,
      "shadow_frame": {
-      "calls": 40,
-      "triangles": 607736
+      "calls": 42,
+      "triangles": 604957
      }
     },
     "meadow": {
-     "calls": 27,
-     "triangles": 381618,
+     "calls": 30,
+     "triangles": 381350,
      "shadow_frame": {
-      "calls": 30,
-      "triangles": 390178
+      "calls": 34,
+      "triangles": 390640
      }
     },
     "fight, three monsters": {
-     "calls": 29,
-     "triangles": 574443,
+     "calls": 30,
+     "triangles": 573774,
      "shadow_frame": {
-      "calls": 29,
-      "triangles": 574443
+      "calls": 30,
+      "triangles": 573774
+     }
+    },
+    "top of south-gate-tower-w": {
+     "calls": 63,
+     "triangles": 884018,
+     "shadow_frame": {
+      "calls": 67,
+      "triangles": 1165501
+     }
+    },
+    "top of south-gate-tower-e": {
+     "calls": 62,
+     "triangles": 884443,
+     "shadow_frame": {
+      "calls": 67,
+      "triangles": 1138012
+     }
+    },
+    "top of inn-upper": {
+     "calls": 56,
+     "triangles": 775059,
+     "shadow_frame": {
+      "calls": 62,
+      "triangles": 1148409
+     }
+    },
+    "top of bell-tower": {
+     "calls": 45,
+     "triangles": 631897,
+     "shadow_frame": {
+      "calls": 47,
+      "triangles": 792433
+     }
+    },
+    "top of wall-tower-3": {
+     "calls": 43,
+     "triangles": 732341,
+     "shadow_frame": {
+      "calls": 49,
+      "triangles": 1004585
+     }
+    },
+    "top of wall-tower-7": {
+     "calls": 42,
+     "triangles": 713338,
+     "shadow_frame": {
+      "calls": 48,
+      "triangles": 967623
+     }
+    },
+    "top of wall-tower-11": {
+     "calls": 50,
+     "triangles": 858073,
+     "shadow_frame": {
+      "calls": 56,
+      "triangles": 1104546
+     }
+    },
+    "top of lookout": {
+     "calls": 37,
+     "triangles": 756337,
+     "shadow_frame": {
+      "calls": 43,
+      "triangles": 756337
+     }
+    },
+    "horse, coach and an ambush": {
+     "calls": 43,
+     "triangles": 765456,
+     "shadow_frame": {
+      "calls": 48,
+      "triangles": 864175
+     },
+     "seen": [
+      "waiting",
+      "halt"
+     ]
+    },
+    "outlined gate": {
+     "calls": 54,
+     "triangles": 954093,
+     "shadow_frame": {
+      "calls": 60,
+      "triangles": 1158654
+     }
+    },
+    "outlined avenue": {
+     "calls": 63,
+     "triangles": 937118,
+     "shadow_frame": {
+      "calls": 69,
+      "triangles": 1223984
+     }
+    },
+    "outlined plaza": {
+     "calls": 53,
+     "triangles": 648148,
+     "shadow_frame": {
+      "calls": 59,
+      "triangles": 1020305
      }
     }
    },
-   "gpu_textures_mb": 173.5,
+   "gpu_textures_mb": 174.6,
    "screen_targets_mb": 7,
-   "load_ms": 3221,
-   "requests": 169,
-   "download_mb": 32.5,
+   "load_ms": 4937,
+   "requests": 198,
+   "download_mb": 38.0,
    "kit": {
-    "objects": 5419,
-    "unique": 185,
-    "vertices": 740433,
-    "triangles": 426153
+    "objects": 4345,
+    "unique": 210,
+    "vertices": 769753,
+    "triangles": 439764
    }
   },
   "high": {
    "views": {
     "gate": {
-     "calls": 34,
-     "triangles": 1047976,
+     "calls": 44,
+     "triangles": 943344,
      "shadow_frame": {
-      "calls": 34,
-      "triangles": 1047976
+      "calls": 44,
+      "triangles": 943344
      }
     },
     "avenue": {
-     "calls": 34,
-     "triangles": 1004913,
+     "calls": 44,
+     "triangles": 923737,
      "shadow_frame": {
-      "calls": 34,
-      "triangles": 1004913
+      "calls": 44,
+      "triangles": 923737
      }
     },
     "plaza": {
-     "calls": 29,
-     "triangles": 788456,
+     "calls": 36,
+     "triangles": 698225,
      "shadow_frame": {
-      "calls": 29,
-      "triangles": 788456
+      "calls": 36,
+      "triangles": 698225
      }
     },
     "wall-walk": {
-     "calls": 30,
-     "triangles": 946554,
+     "calls": 37,
+     "triangles": 851389,
      "shadow_frame": {
-      "calls": 30,
-      "triangles": 946554
+      "calls": 37,
+      "triangles": 851389
+     }
+    },
+    "bell-tower": {
+     "calls": 61,
+     "triangles": 710865,
+     "shadow_frame": {
+      "calls": 61,
+      "triangles": 710865
+     }
+    },
+    "clay-bridge": {
+     "calls": 27,
+     "triangles": 564014,
+     "shadow_frame": {
+      "calls": 27,
+      "triangles": 564014
      }
     },
     "hillway": {
-     "calls": 28,
-     "triangles": 578732,
+     "calls": 27,
+     "triangles": 574400,
      "shadow_frame": {
-      "calls": 28,
-      "triangles": 578732
+      "calls": 27,
+      "triangles": 574400
      }
     },
     "forest": {
-     "calls": 39,
-     "triangles": 1025941,
+     "calls": 40,
+     "triangles": 1026708,
      "shadow_frame": {
-      "calls": 39,
-      "triangles": 1025941
+      "calls": 40,
+      "triangles": 1026708
      }
     },
     "meadow": {
-     "calls": 25,
-     "triangles": 559883,
+     "calls": 27,
+     "triangles": 554659,
      "shadow_frame": {
-      "calls": 25,
-      "triangles": 559883
+      "calls": 27,
+      "triangles": 554659
      }
     },
     "labyrinth": {
-     "calls": 23,
-     "triangles": 568808,
+     "calls": 24,
+     "triangles": 569396,
      "shadow_frame": {
-      "calls": 23,
-      "triangles": 568808
+      "calls": 24,
+      "triangles": 569396
      }
     },
     "sunken-hall": {
-     "calls": 47,
-     "triangles": 543915,
+     "calls": 48,
+     "triangles": 544414,
      "shadow_frame": {
-      "calls": 47,
-      "triangles": 543915
+      "calls": 48,
+      "triangles": 544414
      }
     },
     "overlook": {
      "calls": 35,
-     "triangles": 705880,
+     "triangles": 707564,
      "shadow_frame": {
       "calls": 35,
-      "triangles": 705880
+      "triangles": 707564
      }
     }
    },
    "play": {
     "gate": {
-     "calls": 44,
-     "triangles": 1172433,
+     "calls": 53,
+     "triangles": 1190650,
      "shadow_frame": {
-      "calls": 47,
-      "triangles": 1383175
+      "calls": 59,
+      "triangles": 1421928
      }
     },
     "avenue": {
-     "calls": 45,
-     "triangles": 1132159,
+     "calls": 59,
+     "triangles": 1071316,
      "shadow_frame": {
-      "calls": 48,
-      "triangles": 1441192
+      "calls": 65,
+      "triangles": 1400180
      }
     },
     "plaza": {
-     "calls": 37,
-     "triangles": 848159,
+     "calls": 49,
+     "triangles": 787458,
      "shadow_frame": {
-      "calls": 40,
-      "triangles": 1212237
+      "calls": 55,
+      "triangles": 1179533
      }
     },
     "camp": {
-     "calls": 33,
-     "triangles": 624601,
+     "calls": 34,
+     "triangles": 621885,
      "shadow_frame": {
-      "calls": 36,
-      "triangles": 633149
+      "calls": 39,
+      "triangles": 631817
      }
     },
     "hillway": {
      "calls": 32,
-     "triangles": 923390,
+     "triangles": 928989,
      "shadow_frame": {
       "calls": 37,
-      "triangles": 949968
+      "triangles": 956885
      }
     },
     "forest": {
-     "calls": 35,
-     "triangles": 817401,
+     "calls": 37,
+     "triangles": 819602,
      "shadow_frame": {
-      "calls": 41,
-      "triangles": 900671
+      "calls": 43,
+      "triangles": 901950
      }
     },
     "meadow": {
-     "calls": 29,
-     "triangles": 588586,
+     "calls": 32,
+     "triangles": 587170,
      "shadow_frame": {
-      "calls": 32,
-      "triangles": 597746
+      "calls": 36,
+      "triangles": 597060
      }
     },
     "fight, three monsters": {
-     "calls": 29,
-     "triangles": 574443,
+     "calls": 30,
+     "triangles": 573774,
      "shadow_frame": {
-      "calls": 29,
-      "triangles": 574443
+      "calls": 30,
+      "triangles": 573774
+     }
+    },
+    "top of south-gate-tower-w": {
+     "calls": 64,
+     "triangles": 1038012,
+     "shadow_frame": {
+      "calls": 68,
+      "triangles": 1349034
+     }
+    },
+    "top of south-gate-tower-e": {
+     "calls": 64,
+     "triangles": 1033177,
+     "shadow_frame": {
+      "calls": 69,
+      "triangles": 1325271
+     }
+    },
+    "top of inn-upper": {
+     "calls": 56,
+     "triangles": 935772,
+     "shadow_frame": {
+      "calls": 62,
+      "triangles": 1337876
+     }
+    },
+    "top of bell-tower": {
+     "calls": 45,
+     "triangles": 809947,
+     "shadow_frame": {
+      "calls": 47,
+      "triangles": 987945
+     }
+    },
+    "top of wall-tower-3": {
+     "calls": 44,
+     "triangles": 885632,
+     "shadow_frame": {
+      "calls": 51,
+      "triangles": 1188526
+     }
+    },
+    "top of wall-tower-7": {
+     "calls": 42,
+     "triangles": 873575,
+     "shadow_frame": {
+      "calls": 48,
+      "triangles": 1162705
+     }
+    },
+    "top of wall-tower-11": {
+     "calls": 49,
+     "triangles": 1020014,
+     "shadow_frame": {
+      "calls": 55,
+      "triangles": 1290578
+     }
+    },
+    "top of lookout": {
+     "calls": 39,
+     "triangles": 968567,
+     "shadow_frame": {
+      "calls": 45,
+      "triangles": 975719
+     }
+    },
+    "horse, coach and an ambush": {
+     "calls": 45,
+     "triangles": 978002,
+     "shadow_frame": {
+      "calls": 51,
+      "triangles": 1107017
+     },
+     "seen": [
+      "waiting",
+      "halt"
+     ]
+    },
+    "outlined gate": {
+     "calls": 56,
+     "triangles": 1190941,
+     "shadow_frame": {
+      "calls": 62,
+      "triangles": 1422219
+     }
+    },
+    "outlined avenue": {
+     "calls": 63,
+     "triangles": 1094222,
+     "shadow_frame": {
+      "calls": 69,
+      "triangles": 1423086
+     }
+    },
+    "outlined plaza": {
+     "calls": 53,
+     "triangles": 810877,
+     "shadow_frame": {
+      "calls": 59,
+      "triangles": 1202952
      }
     }
    },
-   "gpu_textures_mb": 176.4,
+   "gpu_textures_mb": 177.6,
    "screen_targets_mb": 7,
-   "load_ms": 4203,
-   "requests": 169,
-   "download_mb": 32.5,
+   "load_ms": 4253,
+   "requests": 198,
+   "download_mb": 38.0,
    "kit": {
-    "objects": 5419,
-    "unique": 185,
-    "vertices": 740433,
-    "triangles": 426153
+    "objects": 4345,
+    "unique": 210,
+    "vertices": 769753,
+    "triangles": 439764
    }
   }
  },
@@ -494,26 +842,26 @@
   {
    "tier": "low",
    "size": "640x360",
-   "frames": 16,
-   "fps_mean": 1.27,
-   "frame_ms_median": 824,
-   "frame_ms_p95": 1024
+   "frames": 12,
+   "fps_mean": 0.99,
+   "frame_ms_median": 1026,
+   "frame_ms_p95": 1639
   },
   {
    "tier": "low",
    "size": "1280x720",
-   "frames": 9,
-   "fps_mean": 0.71,
-   "frame_ms_median": 1572,
-   "frame_ms_p95": 1756
+   "frames": 7,
+   "fps_mean": 0.53,
+   "frame_ms_median": 2170,
+   "frame_ms_p95": 2247
   },
   {
    "tier": "medium",
    "size": "1280x720",
-   "frames": 7,
-   "fps_mean": 0.5,
-   "frame_ms_median": 2219,
-   "frame_ms_p95": 2590
+   "frames": 5,
+   "fps_mean": 0.4,
+   "frame_ms_median": 3065,
+   "frame_ms_p95": 3229
   }
  ]
 }

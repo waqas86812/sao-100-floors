@@ -1,9 +1,9 @@
 """Pictures of play: hero, townspeople, dialogue, fights, windows. python3 tools/play_shots.py [folder] [name ...]"""
-import sys, io
+import sys, io, tempfile
 from pathlib import Path
 from PIL import Image
 sys.path.insert(0, str(Path(__file__).parent)); from browser import *
-out = Path(sys.argv[1] if len(sys.argv) > 1 else HERE.parents[1] / 'docs/captures'); out.mkdir(parents=True, exist_ok=True); only = set(sys.argv[2:]); s, root = serve()
+out = Path(sys.argv[1] if len(sys.argv) > 1 else Path(tempfile.gettempdir()) / 'f074-captures'); out.mkdir(parents=True, exist_ok=True); only = set(sys.argv[2:]); s, root = serve()
 SET = '''async o=>{const d=__demo,W=ms=>new Promise(r=>setTimeout(r,ms));d.fight.clear();if(d.ui.talk.active)for(let i=0;i<30&&d.ui.talk.active;i++){d.ui.talk.choosing?d.ui.talk.choose(1):d.ui.talk.next();await W(170)}
  d.setTime(o.time??'afternoon');if(o.hero&&d.hero.id!==o.hero)await d.hero.use(o.hero);d.player.put({x:o.at[0],z:o.at[1],y:o.y,yaw:o.yaw});d.player.pitch=o.pitch??-.12;d.cam.setOptions({distance:o.d??4.3});d.cam.reset();d.hero.face=o.face??o.yaw;for(let i=0;i<(o.warm??8);i++){d.step(1/30,20);if(o.warm)await W(25)}
  if(o.face!==undefined)d.hero.face=o.face;for(const a of o.acts??[]){if(typeof a==='number'){for(let i=0;i<a;i++){d.fight.S.hp=Math.max(d.fight.S.hp,d.fight.S.max*.7);d.step(1/60,1)}}else if(a==='full')d.fight.S.energy=100;else{d.act({phase:'tap',value:1,...(typeof a==='string'?{id:a}:a)});await W(20)}}

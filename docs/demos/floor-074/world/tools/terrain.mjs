@@ -1,6 +1,7 @@
+import {gradeSurface} from './grades.mjs';
 import os from 'node:os'; // Builds the height field (2 m grid), normal/AO map and splat masks. Pure functions of plan.mjs, no randomness at load.
 import fs from 'node:fs'; import path from 'node:path'; import zlib from 'node:zlib';
-import { R, roads, rivers, LAKE, FACADE, TOWN, wall, streets, plazas, garden, townY, bridges } from './plan.mjs';
+import { R, roads, rivers, LAKE, FACADE, TOWN, wall, streets, plazas, garden, townY, bridges, towers } from './plan.mjs';
 import { clamp, lerp, smooth, fbm, ridged, noise2, spline, nearest, inPoly, polyDist } from './lib.mjs';
 export const N = 1401, CELL = 2, HALF = 1400;
 const roadL = roads.map(r => ({ ...r, line: spline(r.pts, 6) })), rivL = rivers.map(r => ({ ...r, line: spline(r.pts, 8) }));
@@ -37,7 +38,7 @@ export function height(x, z) {
   // authored places
   const flat = (cx, cz, r0, r1, y) => { const q = Math.hypot(x - cx, z - cz); if (q < r1) h = lerp(y, h, smooth(r0, r1, q)); };
   flat(-396, 268, 15, 78, 30.6); flat(-940, -60, 16, 60, 68); flat(200, -530, 20, 54, 38); flat(-336, -462, 24, 58, 34); flat(-140, -280, 12, 40, 30); flat(-196, 344, 5, 26, 4.7);
-  if (dTown < 90) h = lerp(townY(x - TOWN[0], z - TOWN[1]) + .05 * noise2(x / 5, z / 5), h, smooth(4, 90, dTown));
+  if (dTown < 90) h = lerp(gradeSurface(x - TOWN[0], z - TOWN[1]) + .023 * noise2(x / 5, z / 5), h, smooth(4, 90, dTown));
   // roads are graded before water is cut
   for (const q of roadL) { const n = near(q, x, z, 30); if (n && n[0] < 28) h = lerp(n[1] + .06 * noise2(x / 3, z / 3), h, smooth(q.w / 2 + .4, q.w / 2 + 13 + Math.min(11, Math.abs(h - n[1]) * 1.5), n[0])); }
   const lk = Math.hypot((x - LAKE.x) / LAKE.rx, (z - LAKE.z) / LAKE.rz) + .13 * noise2(x / 60, z / 60) + .05 * noise2(x / 19, z / 19);
@@ -47,7 +48,7 @@ export function height(x, z) {
     if (dd < w + 30) { const deep = .5 + w * .13, bed = n[1] - deep * (1 - (dd / w) ** 2); const y = dd < w ? bed : n[1] + (dd - w) * .22; h = Math.min(h, lerp(y, h, smooth(w + 1.5, w + 26, dd))); if (h < n[1] && dd > w && dd < w + 16 && lk > 1.1) h = lerp(n[1] + .35, h, smooth(w + 6, w + 16, dd)); }
   }
   // keep the road grade up to the bridge heads
-  for (const b of bridges) { const e = Math.hypot(x - b.at[0], z - b.at[1]); if (e > 34) continue; const q = roadL.find(r => r.id === b.road), n = near(q, x, z, 26); if (!n) continue; const rv = Math.min(...rivL.map(r => near(r, x, z, 44)?.[0] ?? 99)); h = lerp(h, n[1] - .04, (1 - smooth(b.w / 2 + .4, b.w / 2 + 8, n[0])) * smooth(5.6, 8, rv)); }
+  for (const b of bridges) { const e = Math.hypot(x - b.at[0], z - b.at[1]); if (e > 34) continue; const q = roadL.find(r => r.id === b.road), n = near(q, x, z, 26); if (!n) continue; const rv = Math.min(...rivL.map(r => near(r, x, z, 44)?.[0] ?? 99)); h = lerp(h, n[1] - .04, (1 - smooth(b.w / 2 + .4, b.w / 2 + 8, n[0])) * Math.max(smooth(5.6, 8, rv), smooth(b.len / 2 - 2.6, b.len / 2 - .8, e))); }
   return h;
 }
 export function sampler(H) { return (x, z) => { const fx = clamp((x + HALF) / CELL, 0, N - 1.001), fz = clamp((z + HALF) / CELL, 0, N - 1.001), i = fx | 0, j = fz | 0, u = fx - i, v = fz - j, k = j * N + i; return (H[k] * (1 - u) + H[k + 1] * u) * (1 - v) + (H[k + N] * (1 - u) + H[k + N + 1] * u) * v; }; }
@@ -59,16 +60,20 @@ export function masks(H, S = 2048) {
   const st = streets.map(s => ({ w: s.w, line: spline(s.pts, 3) }));
   for (let j = 0; j < S; j++) for (let i = 0; i < S; i++) {
     const x = (i + .5) * px - HALF, z = (j + .5) * px - HALF, k = (j * S + i) * 3; if (Math.hypot(x, z) > R + 4) continue;
-    const n = noise2(x / 7, z / 7), nb = fbm(x / 60, z / 60, 3); let path = 0, paved = 0;
+    const n = noise2(x / 7, z / 7), nb = fbm(x / 60, z / 60, 3); let path = 0, paved = 0, bare = 0;
     for (const q of roadL) { const e = near(q, x, z, 12); if (e) path = Math.max(path, 1 - smooth(q.w * .34, q.w * .62 + .9, e[0] + n * .7)); }
     path = Math.max(path, 1 - smooth(9, 15, Math.hypot(x - 200, z + 530) + n * 3), (1 - smooth(5, 11, Math.hypot(x + 396, z - 268) + n * 2)) * .8, 1 - smooth(6, 12, Math.hypot(x + 940, z + 60) + n * 2), (1 - smooth(5, 9, Math.hypot(x + 140, z + 280) + n * 2)));
     const u = x - TOWN[0], v = z - TOWN[1], inT = Math.abs(u) < 130 && v < 20 && v > -200 && inPoly(wall, u, v);
     if (inT) {
       let d = 1e9; for (const s of st) d = Math.min(d, nearest(s.line, u, v)[0] - s.w / 2);
       for (const p of plazas) d = Math.min(d, p.r ? Math.hypot(u - p.u, v - p.v) - p.r : Math.max(Math.abs(u - p.u) - p.hw, Math.abs(v - p.v) - p.hd));
-      paved = 1 - smooth(-.2, 1.4, d + n * .5); path = Math.max(paved, .62 + .25 * n);
+      paved = 1 - smooth(-.2, 1.4, d + n * .5); path = Math.max(paved, .12 + .12 * n);
+      if (Math.abs(u-6)<8.7&&Math.abs(v+43)<7.9 || Math.abs(u+4)<10&&Math.abs(v+123)<9.5) path=1;
+      if (Math.abs(u+36) < 7.7 && Math.abs(v+55) < 5.5) path=1;
+      if (Math.abs(u+8)<4.1 && v < -51 && v > -70) paved=path=1;
       const g = Math.max(Math.abs(u - garden.u) - garden.hw, Math.abs(v - garden.v) - garden.hd); if (g < 0) { const c = Math.min(Math.abs(u - garden.u), Math.abs(v - garden.v)); path = c < 1.5 ? 1 : 0; paved = path; }
     } else if (Math.abs(u) < 5 && v >= 0 && v < 9) paved = 1;
+    if (Math.abs(u) < 130 && towers.some(t => Math.hypot(u - t[0], v - t[1]) < t[2] + 1)) paved = bare = 1;
     const px_ = x - FACADE.x, pz = z - FACADE.z, s = px_ * FACADE.fx + pz * FACADE.fz, t = -px_ * FACADE.fz + pz * FACADE.fx;
     const court = (1 - smooth(20, 26, Math.abs(t) + n * 2)) * (1 - smooth(30, 40, s + n * 3)) * smooth(-14, -8, s); paved = Math.max(paved, court * .95); path = Math.max(path, court);
     const y = ground(x, z), dF = Math.hypot(x + 140, (z + 280) * .95);
@@ -78,11 +83,11 @@ export function masks(H, S = 2048) {
     forest *= smooth(0, 6, polyDistRoad(x, z)) * ruin * smooth(150, 205, Math.hypot(x - 300, z + 590)) * smooth(20, 34, Math.hypot(x + 140, z + 280)); if (inT) forest = 0;
     const md = Math.hypot(x - 300, (z + 590) * 1.12); let fl = (1 - smooth(120, 205, md + 40 * nb)) * smooth(-.5, .25, fbm(x / 26, z / 26, 2) + .32);
     fl = Math.max(fl, .55 * smooth(.2, .5, fbm(x / 46 + 80, z / 46, 2)) * (1 - forest) * (1 - smooth(560, 760, Math.hypot(x + 520, z - 260))));
-    if (inT) fl = 0; fl *= 1 - path;
+    if (inT) fl = .24 + .2 * nb; fl *= 1 - path;
     let shore = 0; const lk = Math.hypot((x - LAKE.x) / LAKE.rx, (z - LAKE.z) / LAKE.rz); if (lk < 1.5) shore = 1 - smooth(LAKE.y + .25, LAKE.y + 1.5, y);
     for (const q of rivL) { const e = near(q, x, z, 26); if (e && e[0] < 26) shore = Math.max(shore, 1 - smooth(e[1] + .15, e[1] + 1, y + n * .2)); }
-    const dry = clamp((1 - smooth(300, 720, Math.hypot(x + 640, z - 420))) * (.62 + .75 * nb) + .25 * smooth(.1, .5, fbm(x / 90 - 30, z / 90, 3)));
-    a[k] = 255 * clamp(path); a[k + 1] = 255 * clamp(forest); a[k + 2] = 255 * clamp(fl); b[k] = 255 * clamp(paved); b[k + 1] = 255 * clamp(shore); b[k + 2] = 255 * dry;
+    const dry = inT ? .08 : clamp((1 - smooth(300, 720, Math.hypot(x + 640, z - 420))) * (.62 + .75 * nb) + .25 * smooth(.1, .5, fbm(x / 90 - 30, z / 90, 3)));
+    a[k] = 255 * clamp(path); a[k + 1] = 255 * clamp(forest); a[k + 2] = bare ? 0 : 255 * clamp(fl); b[k] = 255 * clamp(paved); b[k + 1] = 255 * clamp(shore); b[k + 2] = 255 * dry;
   }
   return { a, b, S };
 }
