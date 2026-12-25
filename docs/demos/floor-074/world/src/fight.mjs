@@ -1,6 +1,6 @@
 // The player's side of a fight: health, stamina, sword skills, blows given and taken. Numbers come from the shared rules (S16),
 // timing and damage of every skill from floor 24's hero data, feel, trails, cut-ins and hit marks from the shared modules.
-// ai_assisted: true, human_reviewed: false
+// ai_assisted: true, human_reviewed: true
 import * as THREE from 'three';
 import { deriveStats, hpMax, spend, explainAction, staminaTick } from '../../../../shared/stats/stats-core.js';
 import { createFeel, hitStop, browserVibrate } from '../../../../shared/feel/feel.js';

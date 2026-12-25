@@ -3,7 +3,7 @@
 // ai_assisted: true, human_reviewed: false
 import * as THREE from 'three';
 import { halve } from './people.mjs';
-import { createShared, loadWeapon } from './wardrobe.mjs';
+import { createShared, free as release, loadWeapon } from './wardrobe.mjs';
 import { getSmartGltfLoader } from '../../../../shared/models/rig-loader.js';
 import { paintExpression } from '../../../../shared/avatar/expression.js';
 import { heroes as fighters } from '../../../floor-024/combat-data.js';
@@ -56,7 +56,7 @@ async function loadHero(entry, low) {
 
 export async function createHero(scene, { low = false, prefer = 'kirito' } = {}) {
   const cache = new Map(), root = new THREE.Group(); root.name = 'hero'; scene.add(root); let cur = null, want = null;
-  let body = 'a', shared = null, weapon = 'own', made = null, twin = null, seated = null; const trial = { get body() { return body; }, get weapon() { return weapon; } };
+  let body = 'a', shared = null, weapon = 'own', made = null, twin = null, seated = null, bodyTurn = 0; const trial = { get body() { return body; }, get weapon() { return weapon; } };
   const get = e => { let p = cache.get(e.id); if (!p) { p = loadHero(e, low); cache.set(e.id, p); p.catch(() => cache.delete(e.id)); } return p; };
   // Everything a fight needs to know: what is being done, since when, and which way.
   const act = { kind: 'idle', move: null, raw: null, t: 0, chain: 0, buffer: null, freeze: 0, moved: 0, serial: 0, guard: 0, dodge: 0, dodgeDir: 0, safe: 0 };
@@ -78,7 +78,8 @@ export async function createHero(scene, { low = false, prefer = 'kirito' } = {})
   }
   api = {
     root, act, use, trial, onuse: null, get current() { return cur; }, get shared() { return body === 'c' && cur.entry.id === 'kirito' ? shared : null; },
-    async setBody(id) { if (id === 'c') shared ??= await createShared({ weapon }).then(s => { root.add(s.root); return s; }); else if (shared) { shared.dispose(); shared = null; } body = id; dress(); api.onuse?.(cur); },
+    // Only the last body asked for is put on; one that finishes loading too late is given back.
+    async setBody(id) { const turn = ++bodyTurn; if (id === 'c' && !shared) { const held = weapon, s = await createShared({ weapon }); if (turn === bodyTurn && weapon !== held) await s.equip(weapon); if (turn !== bodyTurn) { s.dispose(); return; } root.add(s.root); shared = s; } else if (id !== 'c' && shared) { shared.dispose(); shared = null; } body = id; dress(); api.onuse?.(cur); },
     async setWeapon(id) { weapon = id; const m = id === 'own' ? null : await loadWeapon(id); if (weapon !== id) { m?.userData.free(); return; } if (made) { made.removeFromParent(); made.userData.free(); } made = m; await shared?.equip(id); dress(); },
     async setDual(on) { LAB.dual = on; if (on && !twin) { const k = await getSmartGltfLoader().loadAsync(DIR + 'arms.glb'), s = k.scene.getObjectByName('Sword_K2') ?? k.scene.getObjectByName('Sword_K'); twin = new THREE.Mesh(s.geometry, s.material); twin.receiveShadow = true; } dress(); }, get id() { return cur.entry.id; }, get spec() { return cur.spec; }, get entry() { return cur.entry; }, get face() { return face; }, set face(v) { face = v; }, get busy() { return !!act.move || act.dodge > 0; }, get fighting() { return still < 5; }, rouse() { still = Math.min(still, 1); }, set mood(m) { cur.mood = m; },
     party: () => ROSTER.map((r, i) => ({ slot: i + 1, id: r.id, name: r.zh, active: r.id === cur.entry.id })),
@@ -108,7 +109,7 @@ export async function createHero(scene, { low = false, prefer = 'kirito' } = {})
       cur.poser.apply({ ...stance, ...pair, hand: q.hand, blade: q.blade, twist: own ? q.twist : stance.twist, lean: own ? q.lean : stance.lean + heave, hips: own ? [q.hips?.[0] ?? stance.hips[0], q.hips?.[1] ?? stance.hips[1], stance.hips[2]] : [stance.hips[0], stance.hips[1] - air - sink, stance.hips[2]] }, own ? 1 : armed > .98 ? 1 : armed < .02 ? 0 : armed, dt, !act.move); cur.body.updatePose({ time });
     },
     preload() { for (const r of ROSTER) get(r).catch(e => console.warn('hero', r.id, e)); },
-    dispose() { root.removeFromParent(); },
+    dispose() { bodyTurn++; weapon = null; root.removeFromParent(); shared?.dispose(); shared = null; if (made) { made.removeFromParent(); made.userData.free(); made = null; } if (twin) { twin.removeFromParent(); release(twin); twin = null; } },
   }; return api;
 }
 // Dash skills cross their distance between the wind-up and the end of the first blow.

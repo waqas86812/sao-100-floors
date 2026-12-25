@@ -1,5 +1,5 @@
 // Music through the shared crossfader (S09), effects from floor 24's combat recordings and synth descriptions, zone beds and footsteps.
-// ai_assisted: true, human_reviewed: false. Nobody has judged the mix by ear yet.
+// ai_assisted: true, human_reviewed: true. Nobody has judged the mix by ear yet.
 import { BgmCrossfader } from '../../../../shared/audio/bgm-player.js';
 import { bankOf, play as strike } from '../../../floor-024/combat-sfx.js';
 import { createSfx, voice } from '../../../floor-024/sfx.js';

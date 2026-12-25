@@ -1,6 +1,6 @@
 """Plays the four quests, fights, falls and saves through the same act() handler that keys and touch buttons use.
 The clock is stepped by the script, and the player is moved between places instead of walking (walking is covered by verify.py).
-python3 tools/play_check.py   exit code 1 on any failure."""
+python3 floors/floor-074/tools/world/play_check.py   exit code 1 on any failure."""
 import sys, json
 from pathlib import Path
 sys.path.insert(0, str(Path(__file__).parent)); from browser import *
@@ -17,7 +17,7 @@ JS = r'''()=>{ const d=window.__demo,T=window.__p={},P=d.player.p,wait=ms=>new P
 }'''
 with sync_playwright() as p:
     b = launch(p); pg = b.new_page(viewport={'width': 480, 'height': 270}); errs = []
-    pg.on('pageerror', lambda e: errs.append(str(e)[:300])); pg.on('console', lambda m: errs.append(m.text[:300]) if m.type == 'error' and 'ERR_' not in m.text else None)
+    pg.on('pageerror', lambda e: errs.append(str(e)[:300])); pg.on('console', lambda m: errs.append(m.text[:300]) if m.type == 'error' else None)
     pg.goto(f'{root}{BASE}?dev=1&loop=0&dynres=0&quality=low&mute=1'); pg.wait_for_function('window.__demo', timeout=240000); E = pg.evaluate; E('window.__demo.late'); E("()=>{__demo.start();__demo.step(.03,3)}"); E(JS); at = lambda: E('__p.at()')
     ok('people are loaded', E('__demo.people.list.length') == 10, E('__demo.people.list.map(o=>o.id)'))
     bad = E('''()=>__demo.people.list.filter(o=>{const p={...o.p};__demo.phy.resolve(p,.3);return Math.hypot(p.x-o.p.x,p.z-o.p.z)>.05||Math.abs(o.p.y-__demo.phy.ground(o.p.x,o.p.y,o.p.z,o.p.y+.4)[0])>.06}).map(o=>o.id)'''); ok('people stand on the ground, clear of walls', not bad, bad)

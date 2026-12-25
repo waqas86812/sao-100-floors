@@ -1,5 +1,5 @@
 // Townspeople: the four written characters of this floor, gate guards and a few talkers, plus the walking crowd (S28).
-// Story models come from floor 24. Opus bodies with fitted Phase 4B clothing. ai_assisted: true, human_reviewed: false
+// Story models come from floor 24. Opus bodies with fitted Phase 4B clothing. ai_assisted: true, human_reviewed: true
 import * as THREE from 'three';
 import { getSmartGltfLoader } from '../../../../shared/models/rig-loader.js';
 import { citizens } from './citizens.mjs';

@@ -1,6 +1,6 @@
 // The monsters of floor 74 that floors/floor-074/README.md section 4 records: Lizardman Lord and Demonic Servant.
 // One skeleton (tools/foes.mjs), poses written as bone rotations, and an AI that announces every blow at least 0.8 s ahead.
-// ai_assisted: true, human_reviewed: false
+// ai_assisted: true, human_reviewed: true
 import * as THREE from 'three';
 import { halve } from './people.mjs';
 import { getSmartGltfLoader } from '../../../../shared/models/rig-loader.js';

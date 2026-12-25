@@ -6,7 +6,7 @@ sys.path.insert(0, str(Path(__file__).parent)); from browser import *
 HOOK = '''(()=>{const P=WebGL2RenderingContext.prototype,T=new Map();window.__T=T;let cur={};const B=P.bindTexture;P.bindTexture=function(t,x){cur[t]=x;return B.call(this,t,x)};const bpp={0x8058:4,0x8C43:4,0x881A:8,0x822E:4,0x8229:1,0x81A6:4,0x8CAC:4,0x88F0:4,0x8814:16,0x822D:2,0x8C3A:4,0x8057:2,0x81A5:2};
     for(const n of ['texStorage2D','texStorage3D']){const O=P[n];P[n]=function(t,l,f,w,h,d){const z=n=='texStorage3D'?d:1,k=cur[t==0x8513?0x8513:t];T.set(k,{w,h,z,l,f:f.toString(16),mb:w*h*z*(t==0x8513?6:1)*(bpp[f]||4)*(l>1?4/3:1)/1048576});return O.apply(this,arguments)}}
     const I=P.texImage2D;P.texImage2D=function(t,l,f,w,h){if(l===0&&typeof w=='number'&&arguments.length>=9){const k=cur[t>=0x8515&&t<=0x851A?0x8513:t];T.set(k,{w,h,z:1,l:1,f:f.toString(16),mb:w*h*(bpp[f]||4)/1048576})}return I.apply(this,arguments)};const D=P.deleteTexture;P.deleteTexture=function(t){T.delete(t);return D.call(this,t)};})()'''
-s, root = serve(); cfg = json.loads((HERE.parents[1] / 'tests/acceptance.json').read_text()); out = {'env': {}, 'tiers': {}, 'fps': []}
+s, root = serve(); cfg = json.loads((WORLD / 'tests/acceptance.json').read_text()); out = {'env': {}, 'tiers': {}, 'fps': []}
 with sync_playwright() as p:
     b = launch(p, gpu='--gpu' in sys.argv); out['env'] = {'browser': 'Chrome ' + b.version, 'os': platform.platform(), 'cpu_cores': os.cpu_count()}
     for q in ('low', 'medium', 'high'):

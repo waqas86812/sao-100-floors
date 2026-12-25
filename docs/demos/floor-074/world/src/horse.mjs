@@ -1,6 +1,6 @@
 // The horse: loads models/horse.glb (tools/horse.mjs) and moves it. Four hooves follow a walk, trot, canter or gallop; each leg is bent by
 // inverse kinematics in the plane it swings in, so a hoof on the ground stays there. Nothing here knows about riders or wagons.
-// ai_assisted: true, human_reviewed: false
+// ai_assisted: true, human_reviewed: true
 import * as THREE from 'three';
 import { getSmartGltfLoader } from '../../../../shared/models/rig-loader.js';
 import { url } from './assets.mjs';

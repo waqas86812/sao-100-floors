@@ -9,7 +9,7 @@ import { Document, NodeIO, Logger } from '@gltf-transform/core'; import { ALL_EX
 import * as plan from './plan.mjs'; import { build, write, sampler, roadDistance, riverAt, roadY, N, HALF } from './terrain.mjs';
 import { rng, lerp, clamp, smooth, spline, nearest, fbm, noise2, inPoly, polyDist } from './lib.mjs'; import { Mesh } from './geo.mjs';
 import * as LM from './landmarks.mjs'; import { town } from './town.mjs'; import PROPS, { SOLID } from './props.mjs'; import { species } from './trees.mjs'; import { cone } from './arch.mjs';
-const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..'), DATA = path.join(ROOT, 'data'), MODELS = path.join(ROOT, 'models'), PI = Math.PI;
+const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../../../../docs/demos/floor-074/world'), DATA = path.join(ROOT, 'data'), MODELS = path.join(ROOT, 'models'), PI = Math.PI;
 for (const d of [DATA, MODELS]) fs.mkdirSync(d, { recursive: true }); // Never remove unrelated or hand-made models.
 await MeshoptEncoder.ready; const T0 = Date.now(), log = (...a) => console.log(((Date.now() - T0) / 1000).toFixed(1) + 's', ...a);
 const H = build(), ground = sampler(H), mask = await write(DATA, H, sharp); log('terrain');

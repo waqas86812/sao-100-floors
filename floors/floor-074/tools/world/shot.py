@@ -1,4 +1,4 @@
-"""python3 tools/shot.py out_dir [--q medium] [--size 1280x720] [--time afternoon] name=x,y,z:tx,ty,tz ..."""
+"""python3 floors/floor-074/tools/world/shot.py out_dir [--q medium] [--size 1280x720] [--time afternoon] name=x,y,z:tx,ty,tz ..."""
 import sys, time, json, argparse
 from pathlib import Path
 sys.path.insert(0, str(Path(__file__).parent)); from browser import *

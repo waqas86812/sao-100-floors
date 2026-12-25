@@ -1,5 +1,5 @@
 // The player's own horse: whistle, mount, ride, jump, get off. No riding inside the town walls or under a roof.
-// Movement mirrors Player in physics.mjs, but with a horse's turning circle and run-up. ai_assisted: true, human_reviewed: false
+// Movement mirrors Player in physics.mjs, but with a horse's turning circle and run-up. ai_assisted: true, human_reviewed: true
 import * as THREE from 'three';
 import { createHorse } from './horse.mjs';
 

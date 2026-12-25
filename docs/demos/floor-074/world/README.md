@@ -1,6 +1,6 @@
 ---
 ai_assisted: true
-ai_role: "合併 Claude v0.3.1 與 ChatGPT 花階版，調整服裝、行人和地景，補上測試與文件，待層主審校"
+ai_role: "合併 Claude v0.3.1 與 ChatGPT 花階版，調整服裝、行人和地景，補上測試與文件；前版已由層主審校，本次工具搬移與滑翔器修正待複審"
 human_curator: "@waqas86812"
 human_reviewed: false
 ---
@@ -14,11 +14,11 @@ human_reviewed: false
 
 從南門走過商店街，向左可往西街水庭，右側可繞至東街花園。登上三段花階後，沿廣場往鐘樓和北嶺巷走，回頭看低處屋脊。街上的移動居民用 Opus 身形、臉部與步態，搭配依 Phase 4B 重新剪裁的服裝，沿用花階版的結伴與避讓。具名角色保留原有造型和任務。
 
-旅店的長椅移至右側，門洞和鐘樓入口已重建。登上鐘樓或其他六處高樓，朝外跳過矮牆，離地夠高時再按空白鍵展翼，方向鍵位 WASD 控制航向，再按空白鍵收翼。觸控使用搖桿與跳躍鍵。普通平地跳躍不會展翼。滑翔期間無法攻擊、騎乘或互動，落地自動收翼。
+旅店的長椅移至右側，門洞和鐘樓入口已重建。登上鐘樓或其他六處高樓，朝外跳過矮牆，離地夠高時再按空白鍵展開布翼滑翔器，方向鍵位 WASD 控制航向，再按空白鍵收翼。觸控使用搖桿與跳躍鍵。普通平地跳躍不會展翼。滑翔期間無法攻擊、騎乘或互動，落地自動收翼。
 
 可在 /demos/floor-074/world/ 網址後加 `?spawn=flower-steps`、`?spawn=water-court`、`?spawn=east-garden` 或 `?spawn=north-ridge`。以新遊戲試看，避免存檔還原到之前的位置。
 
-接手與重建見 [OPUS_HANDOFF.md](docs/OPUS_HANDOFF.md)。本次試玩包根目錄的 QA.md 記錄新版測試。下方舊版章節與 docs/TEST_REPORT.md 保留舊版歷史資料。
+接手與重建見 [OPUS_HANDOFF.md](docs/OPUS_HANDOFF.md)。本版的測試與效能見 [TEST_REPORT.md](docs/TEST_REPORT.md)。
 
 ## v0.3.0 新增
 
@@ -103,37 +103,38 @@ python3 -m http.server 8074 --bind 127.0.0.1 --directory docs
 | `data/` 其他檔 | 高度場、地表遮罩、樹木、物件擺放、天空、UI 地圖 |
 | `models/` | 渲染用 GLB。`collision.glb` 是獨立的碰撞代理，`terrain.glb` 供建模軟體交換 |
 | `textures/` | 本專案自製的程序貼圖 |
-| `tools/` | 模型、地形、貼圖、截圖與量測的產生程式 |
+| `floors/floor-074/tools/world/` | 模型、地形、貼圖、截圖與量測的產生程式 |
 | `tests/` | 資料測試與官方 S22 驗收設定 |
 | `docs/` | [整合指南](docs/INTEGRATION.md)、[測試與效能](docs/TEST_REPORT.md)、[素材與授權](docs/ASSETS.md)、[研究與出處](docs/REFERENCES.md)、[模型交件單](docs/HANDOFF.md) |
 
 ## 修改世界
 
-地形、道路、河流、分區與城鎮格局都在 `tools/plan.mjs`。改完後重建：
+地形、道路、河流、分區與城鎮格局都在 `floors/floor-074/tools/world/plan.mjs`。改完後重建：
 
 ```bash
+# 以下指令從 repository 根目錄執行
 npm install --no-save three@0.170.0 @gltf-transform/core@4 @gltf-transform/extensions@4 @gltf-transform/functions@4 meshoptimizer sharp js-yaml
 pip install numpy opencv-python cairocffi pillow playwright
 
-python3 tools/textures.py textures     # 只有改貼圖時才需要
-node tools/build.mjs                   # 模型、碰撞、地形、data/
-python3 tools/bake_impostors.py        # 只有改樹種時才需要，要有 Chrome
-node tools/overview.mjs                # 地圖
-node --test tests/*.test.mjs
-python3 tools/verify.py                # 在瀏覽器中實走全圖
+python3 floors/floor-074/tools/world/textures.py docs/demos/floor-074/world/textures     # 只有改貼圖時才需要
+node floors/floor-074/tools/world/build.mjs                   # 模型、碰撞、地形、data/
+python3 floors/floor-074/tools/world/bake_impostors.py        # 只有改樹種時才需要，要有 Chrome
+node floors/floor-074/tools/world/overview.mjs                # 地圖
+node --test docs/demos/floor-074/world/tests/*.test.mjs
+python3 floors/floor-074/tools/world/verify.py                # 在瀏覽器中實走全圖
 ```
 
 請把 npm 套件裝在倉庫外層或自行忽略 `node_modules`，不要提交。
-`data/`、`models/` 的檔案都由程式產生，請改 `tools/`，不要手改輸出。
+`data/`、`models/` 的檔案都由程式產生，請改 `floors/floor-074/tools/world/`，不要手改輸出。
 
 常見修改：
 
-- 新增傳送點：`tools/plan.mjs` 的 `stones`。
-- 新增房屋或改街道：`tools/town.mjs`。可以爬上去的塔與旅店樓上在 `tools/climb.mjs`。
-- 改馬車路線與驛站：`tools/build.mjs` 的 `COACH`。重建時會自動清開車道上的物件。
-- 新增道具：在 `tools/props.mjs` 定義模型，在 `tools/build.mjs` 擺放。
+- 新增傳送點：`floors/floor-074/tools/world/plan.mjs` 的 `stones`。
+- 新增房屋或改街道：`floors/floor-074/tools/world/town.mjs`。可以爬上去的塔與旅店樓上在 `floors/floor-074/tools/world/climb.mjs`。
+- 改馬車路線與驛站：`floors/floor-074/tools/world/build.mjs` 的 `COACH`。重建時會自動清開車道上的物件。
+- 新增道具：在 `floors/floor-074/tools/world/props.mjs` 定義模型，在 `floors/floor-074/tools/world/build.mjs` 擺放。
 - 換成手工建模的 GLB：材質名稱用 `castle`、`timber`、`roof` 等既有層名（見 `src/assets.mjs` 的 `LAYERS`），把檔名加入 `world.json` 的 `models`。
-- 匯出單檔全地圖供 Blender 使用：`node tools/export-full.mjs 輸出路徑.glb`。約 57 MB，超過倉庫 3 MB 限制，不可提交。
+- 匯出單檔全地圖供 Blender 使用：`node floors/floor-074/tools/world/export-full.mjs 輸出路徑.glb`。約 57 MB，超過倉庫 3 MB 限制，不可提交。
 
 ## 修改玩法
 
@@ -147,8 +148,8 @@ python3 tools/verify.py                # 在瀏覽器中實走全圖
 | 分區配樂與環境聲 | `src/sound.mjs` 的 `MUSIC`、`BED` |
 | 地圖圖示種類、設施點 | `src/marks.mjs` |
 | 角色名單 | `src/hero.mjs` 的 `ROSTER` |
-| 怪物模型 | `tools/foes.mjs`，改完執行 `node tools/foes.mjs` |
-| 馬的模型 | `tools/horse.mjs`，改完執行 `node tools/horse.mjs` |
+| 怪物模型 | `floors/floor-074/tools/world/foes.mjs`，改完執行 `node floors/floor-074/tools/world/foes.mjs` |
+| 馬的模型 | `floors/floor-074/tools/world/horse.mjs`，改完執行 `node floors/floor-074/tools/world/horse.mjs` |
 | 馬的步態與毛色 | `src/horse.mjs` 的 `GAITS`、`COATS` |
 | 騎乘速度與限制 | `src/ride.mjs` 的 `RIDE` |
 | 馬車速度與停站時間 | `src/coach.mjs` 的 `COACH` |
@@ -157,8 +158,8 @@ python3 tools/verify.py                # 在瀏覽器中實走全圖
 | 畫面風格 | `src/look.mjs` 的 `LOOKS`、`balance()` |
 | 可試用的武器與身體 | `src/wardrobe.mjs` 的 `WEAPONS`、`BODIES` |
 
-改完請執行 `python3 tools/play_check.py`，它會把四個任務與戰鬥從頭玩一次。
-改到登高、馬、馬車、事件、畫面風格或開發者模式時，再執行 `python3 tools/ride_check.py`。
+改完請執行 `python3 floors/floor-074/tools/world/play_check.py`，它會把四個任務與戰鬥從頭玩一次。
+改到登高、馬、馬車、事件、畫面風格或開發者模式時，再執行 `python3 floors/floor-074/tools/world/ride_check.py`。
 
 ## 開發者模式
 

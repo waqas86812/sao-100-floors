@@ -1,5 +1,5 @@
 """Functional checks in a real browser: loading, walking every road, walls, slopes, water, stairs, interiors, travel points.
-python3 tools/verify.py [--json out.json]   exit code 1 on any failure."""
+python3 floors/floor-074/tools/world/verify.py [--json out.json]   exit code 1 on any failure."""
 import sys, json, argparse, time
 from pathlib import Path
 sys.path.insert(0, str(Path(__file__).parent)); from browser import *

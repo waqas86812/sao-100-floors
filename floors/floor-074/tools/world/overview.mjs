@@ -3,7 +3,7 @@ import os from 'node:os';
 // Top-down maps from the same data the game uses: data/map.webp (UI) and a labelled overview, written to argv[2] or the temporary folder: pictures do not belong in docs/. Run after build.mjs.
 import fs from 'node:fs'; import sharp from 'sharp'; import path from 'node:path'; import { fileURLToPath } from 'node:url';
 import { build, masks, N, HALF } from './terrain.mjs'; import * as plan from './plan.mjs'; import { clamp, lerp, smooth, spline } from './lib.mjs';
-const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..'), H = build(), m = masks(H), D = JSON.parse(fs.readFileSync(path.join(os.tmpdir(), 'f074-plan.json'))), S = 2048, im = Buffer.alloc(S * S * 4);
+const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../../../../docs/demos/floor-074/world'), H = build(), m = masks(H), D = JSON.parse(fs.readFileSync(path.join(os.tmpdir(), 'f074-plan.json'))), S = 2048, im = Buffer.alloc(S * S * 4);
 const at = (x, z) => { const fx = clamp((x + HALF) / 2, 0, N - 2), fz = clamp((z + HALF) / 2, 0, N - 2), i = fx | 0, j = fz | 0, u = fx - i, v = fz - j, k = j * N + i; return (H[k] * (1 - u) + H[k + 1] * u) * (1 - v) + (H[k + N] * (1 - u) + H[k + N + 1] * u) * v; };
 // Index the river samples once. The exact bank test below still clips each disc.
 const byTile = new Map(), tile = a=>Math.floor(a/48);

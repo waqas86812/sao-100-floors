@@ -1,4 +1,4 @@
-"""Run from world/ with python tools/city_check.py [--photos path].
+"""Run from repository root with python floors/floor-074/tools/world/city_check.py [--photos path].
 Probe a limited set of actual WebGL frames. This is not an FPS benchmark.
 """
 import argparse
@@ -13,7 +13,7 @@ parser.add_argument('--tiers', nargs='+', default=['high', 'low'])
 args = parser.parse_args()
 if args.photos:
     args.photos.mkdir(parents=True,exist_ok=True)
-cfg = json.loads((Path(__file__).resolve().parents[1]/'tests/acceptance.json').read_text('utf8'))
+cfg = json.loads((WORLD/'tests/acceptance.json').read_text('utf8'))
 s,root=serve()
 with sync_playwright() as pw:
     b=launch(pw)

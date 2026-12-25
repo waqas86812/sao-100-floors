@@ -2,7 +2,7 @@
 // Builds models/horse.glb: an original riding and draught horse, modelled from signed distance fields and coloured per vertex. No textures, no outside model.
 // Three materials, so one file serves both uses: `coat` (always), `saddle` (riding), `harness` (pulling the wagon).
 // _KIND on the coat: 0 to .9 = how far the dark points reach (legs, muzzle), 3 = hoof, 4 = eye, 5 = mane and tail. src/horse.mjs reads it to recolour the coat.
-// ai_assisted: true, human_reviewed: false
+// ai_assisted: true, human_reviewed: true
 import { MeshoptSimplifier } from 'meshoptimizer';
 import { add, ball, circle, clamp, cone, KIND, len, loft, mix, noise, normalOf, Out, polygonize, reduce, smin, sub, union, unit, cross, weigher, X, Y, Z } from './sculpt.mjs';
 

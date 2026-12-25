@@ -1,5 +1,5 @@
 // Sounds this floor adds, in the synth format of floors/floor-024/sfx (S09): the horse, the coach and the bell of Kamdet.
-// Written as numbers, no recordings. Nobody has judged them by ear yet. ai_assisted: true, human_reviewed: false
+// Written as numbers, no recordings. Nobody has judged them by ear yet. ai_assisted: true, human_reviewed: true
 const osc = (waveform, start, duration, from, to, gain, env, filter, curve = 'exponential') => ({ source: 'oscillator', waveform, start, duration, frequency: { from, to, curve }, gain, envelope: { attack: env[0], decay: env[1], sustain: env[2], release: env[3] }, ...(filter ? { filter: { type: filter[0], from: filter[1], to: filter[2], q: filter[3] ?? 1 } } : {}) });
 const hiss = (start, duration, gain, env, filter) => ({ source: 'noise', start, duration, gain, envelope: { attack: env[0], decay: env[1], sustain: env[2], release: env[3] }, filter: { type: filter[0], from: filter[1], to: filter[2], q: filter[3] ?? 1 } });
 const spec = (id, title, duration, gain, layers, more = {}) => ({ schemaVersion: 1, id, title, original: true, category: 'effect', loop: false, duration, gain, recommendedGain: .4, stackable: true, layers, ...more });

@@ -60,6 +60,6 @@ export function createEvents(ctx) {
       if (from) { if (moved > .02 || Math.hypot(p.x - from.x, p.z - from.z) > .3) { gather.cancel(); from = null; } else { const r = gather.complete(); if (r.ok) { paint(from.n, false); sound.ui('gather'); sound.ui('pickup-common'); tip(`${L(ctx.nameOf(r.item))} ×${r.amount}`, 1800); from = null; } } } spark.material.uniforms.uT.value += dt; if (Math.hypot(p.x - seen.x, p.z - seen.z) > 8) plant(p); if ((api.t = (api.t ?? 0) + dt) > 4) { api.t = 0; for (const n of nodes) if (!n.on && gather.status(n.id) === 'ready') paint(n, true); }
       const E = now_; if (E) { E.t += dt; const d = Math.hypot(E.x - p.x, E.z - p.z); if (!E.seen && d < 48) { E.seen = true; say(L([E.K.zh, E.K.en]), L(E.K.goal)); sound.ui('quest-page'); } if (d > 260 || E.stage === 'done' && (d > 60 || E.t > 120)) end(); return; } if (!free) return; quiet -= dt; if (quiet > 0) return; quiet = 6; const o = site(p, yaw); if (!o) return; if (!order.length) order = Object.keys(KINDS).sort(() => Math.random() - .5); begin(order.pop(), o);
     },
-    dispose() { end(); group.removeFromParent(); for (const m of Object.values(mesh)) m.geometry.dispose(); mat.dispose(); spark.geometry.dispose(); spark.material.dispose(); },
+    dispose() { end(); group.removeFromParent(); for (const m of Object.values(mesh)) { m.geometry.dispose(); m.dispose(); } mat.dispose(); spark.geometry.dispose(); spark.material.dispose(); },
   }; return api;
 }

@@ -2,17 +2,17 @@
 
 ## v0.4.0-alpha.2 新增與沿用
 
-花階、橋拱、欄杆、花圃及擋土牆由本層 tools/landscape.mjs 程式生成。層主提供的示意圖僅作視覺參考。一般行人使用上傳包所附 crowd_f1、crowd_m1、crowd_f2、crowd_m2 模型與動畫，src/civic-dress.mjs 在載入時增加披肩、金邊、胸扣和腰帶。滑翔翼、原有音效程式與地標修正來自層主提供的 Opus v0.3.1。原有角色、音訊及共享模組出自層主提供的檔案。離線包另由既有工程快照補齊第 24 層 folk_guard.glb、folk_elder_man.glb、folk_mender.glb，供原測試核對一般尺寸。仍須由層主確認對外再散布條件。
+花階、橋拱、欄杆、花圃及擋土牆由本層 floors/floor-074/tools/world/landscape.mjs 程式生成。層主提供的示意圖僅作視覺參考。一般行人以相對路徑引用第 24 層 crowd_f1、crowd_m1、crowd_f2、crowd_m2 模型與動畫，src/civic-dress.mjs 在載入時增加披肩、金邊、胸扣和腰帶。滑翔機制、原有音效程式與地標修正來自層主提供的 Opus v0.3.1；正式版滑翔翼外觀改為本層程式生成的木骨及布帆，待層主審校。原有角色、音訊及共享模組出自層主提供的檔案。離線包另由既有工程快照補齊第 24 層 folk_guard.glb、folk_elder_man.glb、folk_mender.glb，供原測試核對一般尺寸。仍須由層主確認對外再散布條件。
 
 ## 本專案自製
 
 | 素材 | 製作方式 | 授權 |
 |---|---|---|
-| `models/*.glb`（`servant.glb` 除外） | `tools/*.mjs` 以程式產生的幾何，無外來模型。`lizardman.glb` 由 `tools/foes.mjs` 產生，`horse.glb` 由 `tools/horse.mjs` 產生 | CC BY-SA 4.0（倉庫內容授權） |
+| `models/*.glb`（`servant.glb` 除外） | `floors/floor-074/tools/world/*.mjs` 以程式產生的幾何，無外來模型。`lizardman.glb` 由 `floors/floor-074/tools/world/foes.mjs` 產生，`horse.glb` 由 `floors/floor-074/tools/world/horse.mjs` 產生 | CC BY-SA 4.0（倉庫內容授權） |
 | `models/servant.glb` | **改作**：倉庫共用模型 `monster_labyrinth_skeleton_swordsman.glb` 減面、綁骨，劍與盾為本專案自製 | 來源標示 CC BY-SA 4.0。ACL 註記原作者待查、跨層再利用未核准，見 [HANDOFF.md](HANDOFF.md) |
-| `textures/*.webp` | `tools/textures.py` 程序繪製，無照片來源。`impostors.webp` 由本專案樹木模型烘焙 | CC BY-SA 4.0 |
-| `data/*` | 由 `tools/` 產生 | CC BY-SA 4.0 |
-| `src/`、`tools/`、`tests/`、`index.html`、`style.css` | 本專案程式 | MIT（倉庫程式授權） |
+| `textures/*.webp` | `floors/floor-074/tools/world/textures.py` 程序繪製，無照片來源。`impostors.webp` 由本專案樹木模型烘焙 | CC BY-SA 4.0 |
+| `data/*` | 由 `floors/floor-074/tools/world/` 產生 | CC BY-SA 4.0 |
+| `src/`、`floors/floor-074/tools/world/`、`tests/`、`index.html`、`style.css` | 本專案程式 | MIT（倉庫程式授權） |
 
 ## 以相對路徑引用的倉庫既有素材（沒有複製到本目錄）
 

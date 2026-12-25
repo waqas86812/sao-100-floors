@@ -40,10 +40,10 @@ test('nothing solid is drawn across the doorways of the inn and the bell tower',
   }});
   let LM, CL;
   try {
-    LM = await import('../tools/landmarks.mjs');
-    CL = await import('../tools/climb.mjs');
+    LM = await import('../../../../../floors/floor-074/tools/world/landmarks.mjs');
+    CL = await import('../../../../../floors/floor-074/tools/world/climb.mjs');
   } finally {
     hook.deregister();
   }
   const crosses = (m, x, y, z0, z1) => { for (const [mat, p] of m.prims) for (let i = 0; i < p.i.length; i += 3) { const [a, b, c] = [0, 1, 2].map(k => p.p.slice(p.i[i + k] * 3, p.i[i + k] * 3 + 3)), d = (b[1] - c[1]) * (a[0] - c[0]) + (c[0] - b[0]) * (a[1] - c[1]); if (Math.abs(d) < 1e-6) continue; const u = ((b[1] - c[1]) * (x - c[0]) + (c[0] - b[0]) * (y - c[1])) / d, v = ((c[1] - a[1]) * (x - c[0]) + (a[0] - c[0]) * (y - c[1])) / d, w = 1 - u - v, z = u * a[2] + v * b[2] + w * c[2]; if (u > 0 && v > 0 && w > 0 && z > z0 && z < z1) return mat; } return null; }; const inn = LM.inn().m, bell = CL.bellTower().m; for (const y of [.4, 1.1, 1.8]) for (const x of [.1, .4]) assert.equal(crosses(inn, x, y, 5.6, 6.6), null, `inn door at ${x}, ${y}`); for (const y of [1.2, 2.03, 2.1, 2.6]) for (const x of [.05, .3]) assert.equal(crosses(bell, x, y, 2.3, 3.2), null, `tower door at ${x}, ${y}`); });
-test('the town has relief: a hill of three metres and more between gate and plaza, and terraces', async () => { const { townY } = await import('../tools/plan.mjs'); assert.ok(townY(-4, -92) - townY(0, -20) > 3); assert.ok(world.terraces.stairs.flights >= 3 && townY(-8,-153)>townY(-4,-92)+4); });
+test('the town has relief: a hill of three metres and more between gate and plaza, and terraces', async () => { const { townY } = await import('../../../../../floors/floor-074/tools/world/plan.mjs'); assert.ok(townY(-4, -92) - townY(0, -20) > 3); assert.ok(world.terraces.stairs.flights >= 3 && townY(-8,-153)>townY(-4,-92)+4); });

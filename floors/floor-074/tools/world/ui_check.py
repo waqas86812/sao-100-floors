@@ -1,5 +1,5 @@
 """Uses the page the way a player does: login, real keyboard, mouse, wheel and touch events, windows, save and reload. Screenshots go to a folder.
-python3 tools/ui_check.py [folder]"""
+python3 floors/floor-074/tools/world/ui_check.py [folder]"""
 import sys, json
 from pathlib import Path
 sys.path.insert(0, str(Path(__file__).parent)); from browser import *

@@ -1,9 +1,9 @@
 // Modelling from signed distance fields, skin weights and skinned GLB output, shared by tools/foes.mjs and tools/horse.mjs.
-// Character space: metres, +Z forward, +Y up. Bones have no bind rotation. ai_assisted: true, human_reviewed: false
+// Character space: metres, +Z forward, +Y up. Bones have no bind rotation. ai_assisted: true, human_reviewed: true
 import fs from 'node:fs'; import path from 'node:path'; import { fileURLToPath } from 'node:url';
 import { Document, NodeIO, Logger } from '@gltf-transform/core'; import { ALL_EXTENSIONS, EXTMeshoptCompression, KHRMeshQuantization } from '@gltf-transform/extensions';
 import { MeshoptDecoder, MeshoptEncoder, MeshoptSimplifier } from 'meshoptimizer'; import { joinPrimitives, prune, quantize, reorder } from '@gltf-transform/functions';
-export const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
+export const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../../../../docs/demos/floor-074/world');
 await Promise.all([MeshoptDecoder.ready, MeshoptEncoder.ready, MeshoptSimplifier.ready]);
 export const io = () => new NodeIO().registerExtensions(ALL_EXTENSIONS).registerDependencies({ 'meshopt.decoder': MeshoptDecoder, 'meshopt.encoder': MeshoptEncoder });
 export const KIND = { skin: 0, leather: 1, metal: 2, bone: 3, glow: 4, cloth: 5 };

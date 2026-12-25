@@ -1,5 +1,5 @@
 // Map marks: what is on the map, the player's own pins, the tracked place, and the guide in the world. Drawing is in ui.mjs.
-// ai_assisted: true, human_reviewed: false
+// ai_assisted: true, human_reviewed: true
 import * as THREE from 'three';
 export const KINDS = { quest: ['任務', 'Quests', '#ffd76a'], npc: ['人物', 'People', '#9fe3c6'], service: ['設施', 'Places', '#e9d9a6'], danger: ['怪物', 'Monsters', '#ef7a64'], event: ['路上的事', 'On the road', '#f0a35e'], view: ['觀景高處', 'Viewpoints', '#b9dcf2'], pin: ['我的標記', 'My pins', '#8fc7ff'] };
 export const PINS = [['flag', '旗'], ['star', '星'], ['chest', '物'], ['skull', '險']], MOST = 24, KEY = 'floor-074-world.pins.v1';

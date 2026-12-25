@@ -10,7 +10,7 @@ const {GLTFLoader}=await import('../../../floor-010/vendor/loaders/GLTFLoader.js
 const {MeshoptDecoder}=await import('../../../floor-010/vendor/libs/meshopt_decoder.module.js');
 const {dress,outfit,bodies}=await import('../src/civic-dress.mjs');
 const {DEFAULT_OUTFITS,hexToLinear}=await import('../../../../shared/town-life/looks.js');
-const {loadTown}=await import('../tools/town-audit.mjs');
+const {loadTown}=await import('../../../../../floors/floor-074/tools/world/town-audit.mjs');
 const {phys,world,Player}=await loadTown();
 hooks.deregister();
 

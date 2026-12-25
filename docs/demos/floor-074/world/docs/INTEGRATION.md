@@ -2,7 +2,7 @@
 
 ## v0.4.0-alpha.2
 
-本機以 alpha.1 為底合併 Opus v0.3.1，遊戲修改集中在 world/。請先讀 [交接文件](OPUS_HANDOFF.md) 及壓縮檔的 QA.md。保留現有 shared 模組，整合時務必確認 S28 的 looks.js、crowd.js 和居民 GLB。
+本機以 alpha.1 為底合併 Opus v0.3.1，遊戲修改集中在 world/。請先讀 [交接文件](OPUS_HANDOFF.md) 與 [測試報告](TEST_REPORT.md)。保留現有 shared 模組，整合時務必確認 S28 的 looks.js、crowd.js 和居民 GLB。
 
 ## v0.4.0-alpha.1 歷史紀錄
 
@@ -72,8 +72,8 @@
 ## 後續接入點
 
 - **路上事件**：在 `src/events.mjs` 的 `KINDS` 加一筆資料。
-- **觀景點**：`world.json` 的 `views`，由 `tools/town.mjs` 產生。`route` 是從街上走到頂的路徑，測試會照著走。
+- **觀景點**：`world.json` 的 `views`，由 `floors/floor-074/tools/world/town.mjs` 產生。`route` 是從街上走到頂的路徑，測試會照著走。
 - **守層頭目**：場地半徑 28 m，地面高 250 m，設定在 `interiors` 的 `floor-encounter`。`createFoes` 可加入新種類。
 - **新任務**：在 `src/quests.mjs` 加一筆資料，步驟可用 `npc`、`spot`、`zone` 或 `event` 完成。
 - **跨層銜接**：`progress.mjs` 讀寫共用存檔，其他樓層取得的 Col 與等級會帶進來。
-- **碰撞**：`models/collision.glb` 與渲染模型分開，按 256 m 分塊。由 `tools/build.mjs` 一併產生。
+- **碰撞**：`models/collision.glb` 與渲染模型分開，按 256 m 分塊。由 `floors/floor-074/tools/world/build.mjs` 一併產生。

@@ -1,4 +1,4 @@
-"""Pictures of play: hero, townspeople, dialogue, fights, windows. python3 tools/play_shots.py [folder] [name ...]"""
+"""Pictures of play: hero, townspeople, dialogue, fights, windows. python3 floors/floor-074/tools/world/play_shots.py [folder] [name ...]"""
 import sys, io, tempfile
 from pathlib import Path
 from PIL import Image

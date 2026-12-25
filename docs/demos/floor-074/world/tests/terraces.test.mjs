@@ -1,8 +1,8 @@
 // Run on Node 24+. Inspect the packed game data, not just the design constants.
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {loadTown,audit} from '../tools/town-audit.mjs';
-import {grade} from '../tools/grades.mjs';
+import {loadTown,audit} from '../../../../../floors/floor-074/tools/world/town-audit.mjs';
+import {grade} from '../../../../../floors/floor-074/tools/world/grades.mjs';
 
 const {world,phys,Player}=await loadTown();
 const [ox,oz]=world.townOrigin;

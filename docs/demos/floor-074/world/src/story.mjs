@@ -1,5 +1,5 @@
 // Runs the quests of src/quests.mjs on the shared quest log (S15): talk, choices, rewards, and what to do next.
-// ai_assisted: true, human_reviewed: false
+// ai_assisted: true, human_reviewed: true
 import { createQuestLog, defineQuests } from '../../../../shared/quest-log/quest-log.js';
 import { IDLE, ITEMS, QUESTS } from './quests.mjs';
 import { FLOOR } from './progress.mjs';

@@ -1,5 +1,5 @@
-<!doctype html><meta charset="utf-8"><script type="importmap">{"imports":{"three":"../../../floor-041/three.module.min.js"}}</script><script type="module">
-import * as THREE from 'three'; import * as A from '../src/assets.mjs';
+<!doctype html><meta charset="utf-8"><script type="importmap">{"imports":{"three":"/demos/floor-041/three.module.min.js"}}</script><script type="module">
+import * as THREE from 'three'; import * as A from '/demos/floor-074/world/src/assets.mjs';
 const w=await A.json('data/world.json'),atlas=await A.foliage(),s=await A.glb('models/'+w.models.trees[0]),C=256,W=C*8,H=C*6;
 const r=new THREE.WebGLRenderer({antialias:false,alpha:true,preserveDrawingBuffer:true,premultipliedAlpha:false});r.setSize(W,H);r.setClearColor(0,0);r.autoClear=false;r.outputColorSpace=THREE.SRGBColorSpace;r.clear();
 const m=new THREE.ShaderMaterial({side:THREE.DoubleSide,vertexColors:true,uniforms:{t:{value:atlas}},vertexShader:'varying vec2 u;varying vec4 c;varying float y;void main(){u=uv;c=color;y=position.y;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',fragmentShader:'uniform sampler2D t;varying vec2 u;varying vec4 c;void main(){vec4 x=texture2D(t,u);if(u.x>.2505&&x.a<.4)discard;gl_FragColor=vec4(x.rgb*c.rgb*1.275*mix(.5,1.,c.a)*(u.x>.2505?1.18:1.),1.);\n#include <colorspace_fragment>\n}'});

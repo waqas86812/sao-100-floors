@@ -1,6 +1,6 @@
 // Buildings of Kamdet a player can climb: hollow towers with real stairs, the bell tower and the upper floors of the inn.
 // Every builder returns { m: outside, n: inside (drawn only when near), c: collision, lamps, view }. Local frame as in arch.mjs.
-// Angles run from +z towards +x, as in Mesh.lathe. ai_assisted: true, human_reviewed: false
+// Angles run from +z towards +x, as in Mesh.lathe. ai_assisted: true, human_reviewed: true
 import { Mesh, arch, rect, voussoirs } from './geo.mjs';
 import { casement, cone, gable, lantern, WOOD, PLASTER, CLOTH } from './arch.mjs';
 import { clamp, lerp, rng } from './lib.mjs';

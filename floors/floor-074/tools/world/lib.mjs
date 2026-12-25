@@ -18,16 +18,7 @@ export function noise2(x, y) { // gradient noise, about -1..1
 }
 export function fbm(x, y, o = 4, gain = .5) { let s = 0, a = 1, n = 0; for (let i = 0; i < o; i++) { s += a * noise2(x + i * 17.3, y - i * 9.1); n += a; a *= gain; x *= 2.03; y *= 2.03; } return s / n; }
 export function ridged(x, y, o = 5) { let s = 0, a = 1, n = 0, w = 1; for (let i = 0; i < o; i++) { let v = 1 - Math.abs(noise2(x + i * 31.7, y + i * 11.9)); v *= v * w; w = clamp(v * 1.6); s += a * v; n += a; a *= .5; x *= 2.1; y *= 2.1; } return s / n; }
-// Catmull-Rom resample of an N-dimensional polyline.
-export function spline(pts, step = 4) {
-  const out = []; const n = pts.length, d = pts[0].length;
-  for (let i = 0; i < n - 1; i++) {
-    const p0 = pts[Math.max(0, i - 1)], p1 = pts[i], p2 = pts[i + 1], p3 = pts[Math.min(n - 1, i + 2)];
-    const k = Math.max(1, Math.ceil(Math.hypot(p2[0] - p1[0], p2[1] - p1[1]) / step));
-    for (let j = 0; j < k; j++) { const t = j / k, t2 = t * t, t3 = t2 * t, q = []; for (let c = 0; c < d; c++) q.push(.5 * ((2 * p1[c]) + (-p0[c] + p2[c]) * t + (2 * p0[c] - 5 * p1[c] + 4 * p2[c] - p3[c]) * t2 + (-p0[c] + 3 * p1[c] - 3 * p2[c] + p3[c]) * t3)); out.push(q); }
-  }
-  out.push([...pts[n - 1]]); return out;
-}
+export { spline } from '../../../../docs/demos/floor-074/world/src/spline.mjs';
 // Nearest point on a polyline: [distance, interpolated extra components...]
 export function nearest(line, x, z) {
   let best = 1e18, bi = 0, bt = 0;

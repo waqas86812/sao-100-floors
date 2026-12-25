@@ -3,17 +3,17 @@ import fs from 'node:fs';
 import {gunzipSync} from 'node:zlib';
 import {registerHooks} from 'node:module';
 import {heightAt} from './height-read.mjs';
-import {population} from '../src/town-walk.mjs';
-import {sample} from '../../../../shared/town-life/walk.js';
+import {population} from '../../../../docs/demos/floor-074/world/src/town-walk.mjs';
+import {sample} from '../../../../docs/shared/town-life/walk.js';
 const local=p=>new URL(p,import.meta.url);
-const read=p=>fs.readFileSync(local('../'+p));
+const read=p=>fs.readFileSync(local('../../../../docs/demos/floor-074/world/'+p));
 export async function loadTown(){
   const hooks=registerHooks({resolve(id,c,next){
-    return id==='three'?{url:local('../../../floor-041/three.module.min.js').href,shortCircuit:true}:next(id,c);
+    return id==='three'?{url:local('../../../../docs/demos/floor-041/three.module.min.js').href,shortCircuit:true}:next(id,c);
   }});
-  const {Physics,Player}=await import('../src/physics.mjs');
-  const {GLTFLoader}=await import('../../../floor-010/vendor/loaders/GLTFLoader.js');
-  const {MeshoptDecoder}=await import('../../../floor-010/vendor/libs/meshopt_decoder.module.js');
+  const {Physics,Player}=await import('../../../../docs/demos/floor-074/world/src/physics.mjs');
+  const {GLTFLoader}=await import('../../../../docs/demos/floor-010/vendor/loaders/GLTFLoader.js');
+  const {MeshoptDecoder}=await import('../../../../docs/demos/floor-010/vendor/libs/meshopt_decoder.module.js');
   hooks.deregister();
   const world=JSON.parse(read('data/world.json'));
   const at=heightAt(world.heightfield,gunzipSync(read('data/height.bin')));

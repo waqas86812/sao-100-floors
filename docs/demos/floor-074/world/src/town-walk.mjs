@@ -1,7 +1,7 @@
 // Phase 4B walking policy on the v0.4 street plan. Coordinates below are local (east, north).
 // S28 uses north-positive map metres; convert to Three's -Z only at the boundary.
 import * as S28 from '../../../../shared/town-life/walk.js';
-import {spline} from '../tools/lib.mjs';
+import {spline} from './spline.mjs';
 export const routes = [
   ['avenue', [[-1.85,3],[1.85,3],[1.85,21],[-1.85,21]],true,1.2,4],
   ['waystone', [[2.45,22],[2.45,32.4],[-2.45,32.4],[-2.45,22]],true,.8,2],
@@ -18,11 +18,11 @@ export const routes = [
 export function population(phy,world,phone=false) {
   let seed=74263;
   const random=()=>((seed=(Math.imul(1664525,seed)+1013904223)>>>0)/4294967296);
-  const [ox,oz]=world.townOrigin;
+  const [ox,oz]=world.townOrigin,{pool}=world.terraces;
   const map=([u,n])=>[ox+u,n-oz];
   const at=(x,y)=>{
     const z=-y,h=phy.hf.at(x,z);
-    const bridge=Math.abs(x-ox+36)<11.6&&Math.abs(z-oz+55)<1.38;
+    const bridge=Math.abs(x-ox-pool.u)<pool.hw+4.6&&Math.abs(z-oz-pool.v)<1.38;
     const floor=phy.ground(x,h,z,h+(bridge?2.04:.68))[0];
     return Number.isFinite(floor)&&floor>-100 ? floor : h;
   };

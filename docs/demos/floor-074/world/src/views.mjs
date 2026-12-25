@@ -1,5 +1,5 @@
 // High places to look out from: names over what can be seen, the bell of Kamdet, and a count of the places already climbed.
-// Places come from data/world.json (`views`). ai_assisted: true, human_reviewed: false
+// Places come from data/world.json (`views`). ai_assisted: true, human_reviewed: true
 import * as THREE from 'three';
 const SEEN = [['迷宮塔', 'Labyrinth Tower', 600, 235, -840], ['迷宮入口', 'Labyrinth Entrance', 564, 66, -780], ['藍花草甸', 'Blue Meadow', 300, 44, -590], ['林地測繪區', 'Woodland Survey Way', -140, 48, -280], ['沉柱遺跡', 'Sunken Colonnade', -336, 46, -468], ['風車丘', 'Windmill Knoll', -396, 50, 268], ['鏡灣湖', 'Mirrorbay Lake', -40, 8, 330], ['風脊望台', 'Windridge Lookout', -940, 84, -60], ['丘陵路口', 'Hillway Crossing', -520, 28, 190], ['鐘樓', 'Bell Tower', -664.9, 33, 755.8], ['中央廣場', 'Central Plaza', -654, 9, 786], ['南城門', 'South Gate', -650, 17, 878], ['琥珀鑰匙旅店', 'Amber Key Inn', -644, 14, 835]];
 export function createViews({ world, kit, sound, onSwing = () => {} }) {
